@@ -45,6 +45,15 @@ O código está organizado utilizando o conceito de Tipo Abstrato de Dado (TAD),
 - **grafo.h:** contém a interface do TAD Grafo, com as declarações das funções.
 - **grafo.c:** contém a implementação das operações do grafo e do algoritmo A\*.
 
+## Créditos
+
+- `grafo.c` e `grafo.h` (TAD Grafo com lista de adjacência: `cria_Grafo`,
+  `libera_Grafo`, `insereAresta`, `removeAresta`, `imprime_Grafo`) foram
+  reaproveitados da biblioteca de grafos da disciplina, implementada pelo
+  professor Daniel Faustino Lacerda de Souza (repositório `exemplosed1`).
+- A função `a_estrela` (acrescentada a `grafo.c` e declarada em `grafo.h`)
+  e o `main.c` foram implementados por mim.
+
 ## Requisitos
 
 - Compilador C (GCC).
@@ -75,6 +84,7 @@ A entrada deve seguir esta ordem:
 3. As coordenadas da posição inicial.
 4. As coordenadas da posição de destino.
 
+
 ### Representação do mapa
 
 O mapa utiliza os seguintes caracteres:
@@ -88,9 +98,25 @@ As coordenadas são informadas no formato `linha coluna`, começando em zero.
 
 Por exemplo, a primeira posição do mapa corresponde à coordenada `(0, 0)`.
 
-### Exemplo de entrada
+**Limite:** o mapa pode ter no máximo **10.000 células** (por exemplo, 100×100). 
 
-```text
+### Erros tratados
+
+O programa realiza verificações para garantir que os dados de entrada sejam válidos antes de executar o algoritmo. Caso alguma inconsistência seja identificada, uma mensagem de erro é exibida e a execução é encerrada.
+
+São tratados os seguintes casos:
+
+- **Dimensões inválidas:** quando o número de linhas ou colunas é inválido ou ultrapassa o limite máximo permitido.
+- **Caracteres inválidos no mapa:** quando são encontrados símbolos diferentes de `.` (posição livre) e `#` (obstáculo).
+- **Coordenadas inválidas:** quando as posições de início ou destino estão fora dos limites do mapa.
+- **Posições bloqueadas:** quando o ponto de início ou o destino está localizado sobre um obstáculo (`#`).
+- **Ausência de caminho:** quando não existe uma rota possível entre o início e o destino. Nesse caso, o programa informa: `"Nao existe caminho ate o destino."`.
+
+## Exemplo 1: caminho encontrado 
+
+Entrada: 
+
+```
 5 5
 ...#.
 ##.#.
@@ -99,29 +125,19 @@ Por exemplo, a primeira posição do mapa corresponde à coordenada `(0, 0)`.
 .....
 0 0
 4 4
-```
+``` 
+Saida:
 
-Nesse exemplo:
-
-- O mapa possui 5 linhas e 5 colunas.
-- A posição inicial é `(0, 0)`.
-- A posição de destino é `(4, 4)`.
-- As posições marcadas com `#` não podem ser atravessadas.
-
-## Exemplo de resultado esperado
-
-O menor caminho possui **8 movimentos**.
-
-Uma representação possível do mapa após a execução é:
-
-```text
+ ``` 
+Menor caminho: 8 movimentos
+Posicoes exploradas: 9
+Mapa com o caminho:
 S**#.
 ##*#.
 ..***
 .###*
 ....G
-```
-
+``` 
 Legenda:
 
 | Caractere | Significado                               |
@@ -132,9 +148,33 @@ Legenda:
 |    `.`    | Posição livre                             |
 |    `#`    | Obstáculo                                 |
 
-O programa também informa a quantidade de posições exploradas durante a execução do algoritmo.
+## Exemplo 2: sem caminho 
 
-A quantidade de posições exploradas depende da execução e dos critérios utilizados para selecionar posições com o mesmo custo estimado.
+Entrada: 
+
+```
+3 3
+.#.
+.#.
+.#.
+0 0
+0 2
+``` 
+
+Saída esperada: 
+
+```
+Nao existe caminho ate o destino.
+Posicoes exploradas: 3
+``` 
+
+## Complexidade e limites 
+
+A cada iteração, o algoritmo procura o vértice aberto com menor `f(n)` **varrendo todos os V vértices** (V = linhas × colunas), e o laço principal pode executar até V vezes. Por isso: 
+
+- **Tempo:** O(V²) no pior caso.
+- **Memória:** O(V) (vetores `g_score`, `came_from`, `aberto`, `fechado`, mais o grafo e o mapa). 
+
 
 ## Referências
 
