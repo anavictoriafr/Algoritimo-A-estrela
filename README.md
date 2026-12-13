@@ -38,12 +38,14 @@ O código está organizado utilizando o conceito de Tipo Abstrato de Dado (TAD),
 ├── main.c
 ├── grafo.c
 ├── grafo.h
+├── LICENSE
 └── README.md
 ```
 
 - **main.c:** responsável pela leitura da entrada, construção do mapa, criação do grafo e apresentação dos resultados.
 - **grafo.h:** contém a interface do TAD Grafo, com as declarações das funções.
 - **grafo.c:** contém a implementação das operações do grafo e do algoritmo A\*.
+- **LICENSE:** licença do repositório.
 
 ## Créditos
 
