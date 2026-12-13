@@ -16,7 +16,7 @@ O programa recebe as dimensões do mapa, sua representação, uma posição inic
 
 O A\* é um algoritmo de busca utilizado para encontrar caminhos de menor custo entre uma posição inicial e uma posição de destino.
 
-Ele calcula o menor camino com base em:
+Ele calcula o menor caminho com base em:
 
 - **g(n):** custo do caminho percorrido desde a posição inicial até a posição atual.
 - **h(n):** estimativa do custo restante até o destino, chamada de heurística.
@@ -25,7 +25,7 @@ A partir desses valores, calcula:
 
 **f(n) = g(n) + h(n)**
 
-Neste projeto, é utilizada a **distância de Manhattan** como heurística, uma vez que ele é adequada para mapas em grade nos quais os movimentos são permitidos apenas nas quatro direções: cima, baixo, esquerda e direita.
+Neste projeto, é utilizada a **distância de Manhattan** como heurística, uma vez que ela é adequada para mapas em grade nos quais os movimentos são permitidos apenas nas quatro direções: cima, baixo, esquerda e direita.
 
 Cada movimento possui custo igual a 1.
 
