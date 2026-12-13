@@ -9,7 +9,8 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "Grafo.h"
+#include <limits.h>
+#include "grafo.h"
 
 /* eh_ponderado: 1 se as arestas tem peso.
    nro_vert:     numero de vertices (0 .. nro_vert - 1).
@@ -174,4 +175,145 @@ void imprime_Grafo(Grafo* gr) {
         }
         printf("\n");
     }
+}
+
+/* --- Algoritmo A* -------------------------------------------- */
+
+int a_estrela( Grafo* gr, int colunas, int inicio, int destino, int caminho[], int *tam_caminho, int *explorados) {
+    int n = gr->nro_vert;
+
+    int *g_score = malloc(n * sizeof(int));
+    int *came_from = malloc(n * sizeof(int));
+
+    int *aberto = calloc(n, sizeof(int));
+    int *fechado = calloc(n, sizeof(int));
+
+    if (g_score == NULL || came_from == NULL ||
+        aberto == NULL || fechado == NULL) {
+
+        free(g_score);
+        free(came_from);
+        free(aberto);
+        free(fechado);
+
+        return -1;
+    }
+
+    // Inicializacao
+    for (int i = 0; i < n; i++) {
+        g_score[i] = INT_MAX;
+        came_from[i] = -1;
+    }
+
+    g_score[inicio] = 0;
+    aberto[inicio] = 1;
+
+    *explorados = 0;
+    *tam_caminho = 0;
+
+    int linha_dest = destino / colunas;
+    int coluna_dest = destino % colunas;
+
+    // Loop principal do A*
+    while (1) {
+
+        int atual = -1;
+        int menor_f = INT_MAX;
+
+        // Procura o vertice com menor f(n)
+        for (int i = 0; i < n; i++) {
+
+            if (aberto[i]) {
+
+                int linha = i / colunas;
+                int coluna = i % colunas;
+
+                // Heuristica de Manhattan
+                int h = abs(linha - linha_dest)
+                      + abs(coluna - coluna_dest);
+
+                int f = g_score[i] + h;
+
+                if (f < menor_f) {
+                    menor_f = f;
+                    atual = i;
+                }
+            }
+        }
+
+        // Nenhum vertice disponivel
+        if (atual == -1)
+            break;
+
+        // Marca como explorado
+        aberto[atual] = 0;
+        fechado[atual] = 1;
+
+        (*explorados)++;
+
+        // Chegou ao destino
+        if (atual == destino)
+            break;
+
+        // Percorre os vizinhos
+        for (int i = 0; i < gr->grau[atual]; i++) {
+
+            int vizinho = gr->arestas[atual][i];
+
+            // Cada movimento custa 1
+            int novo_g = g_score[atual] + 1;
+
+            // Verifica se encontrou caminho melhor
+            if (novo_g < g_score[vizinho]) {
+
+                came_from[vizinho] = atual;
+
+                g_score[vizinho] = novo_g;
+
+                aberto[vizinho] = 1;
+                fechado[vizinho] = 0;
+            }
+        }
+    }
+
+    // Verifica se encontrou o destino
+    if (g_score[destino] == INT_MAX) {
+
+        free(g_score);
+        free(came_from);
+        free(aberto);
+        free(fechado);
+
+        return 0;
+    }
+
+    // Reconstrucao do caminho
+    int atual = destino;
+
+    while (atual != -1) {
+
+        caminho[(*tam_caminho)++] = atual;
+
+        if (atual == inicio)
+            break;
+
+        atual = came_from[atual];
+    }
+
+    // Inverte o caminho para ficar do inicio ao destino
+    for (int i = 0; i < *tam_caminho / 2; i++) {
+
+        int temp = caminho[i];
+
+        caminho[i] = caminho[*tam_caminho - 1 - i];
+
+        caminho[*tam_caminho - 1 - i] = temp;
+    }
+
+    free(g_score);
+    free(came_from);
+    free(aberto);
+    free(fechado);
+
+    return 1;
 }

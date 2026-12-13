@@ -39,4 +39,8 @@ int removeAresta(Grafo* gr, int orig, int dest, int eh_digrafo);
    e os vizinhos (e os pesos, se o grafo for ponderado). */
 void imprime_Grafo(Grafo* gr);
 
+//Declaracao funcao do algiritimo A-estrela
+
+int a_estrela( Grafo* gr, int colunas, int inicio, int destino, int caminho[], int *tam_caminho, int *explorados);
+
 #endif /* GRAFO_H */

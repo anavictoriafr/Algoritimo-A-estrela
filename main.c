@@ -157,7 +157,7 @@ int main() {
     int explorados;
 
     // Executa o A*
-    int resultado = a_estrela(  gr, linhas, colunas, inicio, destino, caminho, &tamanho, &explorados);
+    int resultado = a_estrela(  gr, colunas, inicio, destino, caminho, &tamanho, &explorados);
 
     if (resultado == 1) {
 
