@@ -4,7 +4,7 @@
 
 Este projeto foi desenvolvido como parte da terceira avaliação da disciplina **Estrutura de Dados I (2026.2)**, da Universidade Federal da Paraíba (UFPB).
 
-O objetivo é implementar o algoritmo *A (A-Estrela)*\* em linguagem C para encontrar o menor caminho entre duas posições em um mapa representado por uma grade com obstáculos.
+O objetivo é implementar o algoritmo **A\* (A-Estrela)** em linguagem C para encontrar o menor caminho entre duas posições em um mapa representado por uma grade com obstáculos.
 
 O programa recebe as dimensões do mapa, sua representação, uma posição inicial e uma posição de destino. Em seguida, executa o algoritmo A\* e apresenta:
 
@@ -175,7 +175,9 @@ Posicoes exploradas: 3
 A cada iteração, o algoritmo procura o vértice aberto com menor `f(n)` **varrendo todos os V vértices** (V = linhas × colunas), e o laço principal pode executar até V vezes. Por isso: 
 
 - **Tempo:** O(V²) no pior caso.
-- **Memória:** O(V) (vetores `g_score`, `came_from`, `aberto`, `fechado`, mais o grafo e o mapa). 
+- **Memória:** O(V) (vetores `g_score`, `came_from`, `aberto`, `fechado`, mais o grafo e o mapa).
+
+Onde V representa o número total de vértices do grafo, equivalente ao número de células do mapa.
 
 
 ## Referências
