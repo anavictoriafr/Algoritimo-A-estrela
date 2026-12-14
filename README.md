@@ -191,4 +191,4 @@ A cada iteração, o algoritmo procura o vértice aberto com menor `f(n)` **varr
 - **Algoritmo escolhido:** A\* (A-Estrela)
 
 ## Vídeo de apresentação
-
+https://youtu.be/f50fIy5n308
